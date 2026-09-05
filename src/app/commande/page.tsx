@@ -78,15 +78,22 @@ export default function CommandePage() {
         </div>
         <h1 className="font-display text-3xl">{t("orderConfirmedTitle")}</h1>
         <p className="mt-3 text-ink-soft">
-          {t("orderConfirmedText")} <span className="font-mono text-ink">#{orderId.slice(-8)}</span>{" "}
-          {t("orderConfirmedText2")}
+          {t("orderConfirmedText")} {t("orderConfirmedText2")}
         </p>
-        <Link
-          href="/boutique"
-          className="mt-8 inline-block rounded-full bg-accent-deep px-7 py-3 text-white transition-opacity hover:opacity-90"
-        >
-          {t("continueShopping")}
-        </Link>
+        <p className="mt-4 select-all rounded-lg border border-line bg-surface-alt px-4 py-2.5 font-mono text-sm text-ink">
+          {orderId}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/boutique"
+            className="inline-block rounded-full bg-accent-deep px-7 py-3 text-white transition-opacity hover:opacity-90"
+          >
+            {t("continueShopping")}
+          </Link>
+          <Link href="/suivi" className="inline-block underline text-accent-deep">
+            {t("trackOrderNav")}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -165,7 +172,7 @@ export default function CommandePage() {
           <div className="mt-5 flex flex-col gap-4">
             {items.map((item) => (
               <div key={`${item.slug}-${item.size}-${item.color}`} className="flex gap-3">
-                <ProductVisual palette={[item.colorHex]} name="" compact className="h-14 w-14 shrink-0" />
+                <ProductVisual palette={[item.colorHex]} name="" image={item.image} compact className="h-14 w-14 shrink-0" />
                 <div className="flex-1 text-sm">
                   <p className="font-medium">{item.name}</p>
                   <p className="text-ink-soft">

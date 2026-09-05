@@ -42,7 +42,7 @@ export default function CartDrawer() {
                 <div className="flex flex-col gap-5">
                   {items.map((item) => (
                     <div key={`${item.slug}-${item.size}-${item.color}`} className="flex gap-4">
-                      <ProductVisual palette={[item.colorHex]} name="" compact className="h-20 w-20 shrink-0" />
+                      <ProductVisual palette={[item.colorHex]} name="" image={item.image} compact className="h-20 w-20 shrink-0" />
                       <div className="flex-1">
                         <p className="font-medium text-ink">{item.name}</p>
                         <p className="text-xs text-ink-soft">

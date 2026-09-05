@@ -37,6 +37,12 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
+          <Link
+            href="/suivi"
+            className="hidden text-xs text-ink-soft underline decoration-line underline-offset-4 transition-colors hover:text-ink sm:inline"
+          >
+            {t("trackOrderNav")}
+          </Link>
           <button
             type="button"
             onClick={toggleTheme}

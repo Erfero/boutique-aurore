@@ -19,6 +19,9 @@ export default function ProductPage() {
   const [selectedColor, setSelectedColor] = useState("");
   const [added, setAdded] = useState(false);
   const [notFound, setNotFound] = useState(false);
+  const [reviewForm, setReviewForm] = useState({ author: "", rating: 0, comment: "" });
+  const [reviewState, setReviewState] = useState<"idle" | "sending" | "done">("idle");
+  const [reviewError, setReviewError] = useState("");
   const { addItem } = useCart();
   const { has, toggle } = useWishlist();
   const { t } = useI18n();
@@ -75,16 +78,39 @@ export default function ProductPage() {
       color: selectedColor,
       colorHex: currentVariant.colorHex,
       price: product.price,
+      image: product.image,
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
+  };
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reviewForm.author.trim() || !reviewForm.comment.trim() || !reviewForm.rating) return;
+    setReviewState("sending");
+    setReviewError("");
+    try {
+      const res = await fetch(`/api/products/${product.slug}/reviews`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(reviewForm),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || t("reviewError"));
+      setProduct(data.product);
+      setReviewForm({ author: "", rating: 0, comment: "" });
+      setReviewState("done");
+    } catch (err) {
+      setReviewError(err instanceof Error ? err.message : t("reviewError"));
+      setReviewState("idle");
+    }
   };
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-14">
       <div className="grid gap-12 lg:grid-cols-2">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
-          <ProductVisual palette={product.palette} name={product.name} category={product.category} className="h-[480px] w-full" />
+          <ProductVisual palette={product.palette} name={product.name} category={product.category} image={product.image} className="h-[480px] w-full" />
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
@@ -188,9 +214,13 @@ export default function ProductPage() {
         </motion.div>
       </div>
 
-      {product.reviews.length > 0 && (
-        <div className="mt-16 border-t border-line pt-10">
-          <h2 className="font-display text-2xl">{t("customerReviews")}</h2>
+      <div className="mt-16 border-t border-line pt-10">
+        <h2 className="font-display text-2xl">
+          {t("customerReviews")}
+          {product.reviews.length > 0 ? ` (${product.reviews.length})` : ""}
+        </h2>
+
+        {product.reviews.length > 0 ? (
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {product.reviews.map((r, i) => (
               <div key={i} className="rounded-2xl border border-line p-5">
@@ -203,8 +233,53 @@ export default function ProductPage() {
               </div>
             ))}
           </div>
-        </div>
-      )}
+        ) : (
+          <p className="mt-4 text-ink-soft">{t("noReviewsYet")}</p>
+        )}
+
+        <form onSubmit={handleReviewSubmit} className="mt-8 max-w-md rounded-2xl border border-line p-6">
+          <h3 className="font-display text-lg">{t("writeReview")}</h3>
+          <label className="mt-4 flex flex-col gap-1.5 text-sm">
+            {t("reviewName")}
+            <input
+              required
+              value={reviewForm.author}
+              maxLength={60}
+              onChange={(e) => setReviewForm({ ...reviewForm, author: e.target.value })}
+              className="rounded-lg border border-line bg-surface px-4 py-2.5 outline-none focus:border-accent-deep"
+            />
+          </label>
+          <div className="mt-4 flex flex-col gap-1.5 text-sm">
+            {t("reviewRatingLabel")}
+            <StarRating
+              rating={reviewForm.rating}
+              size={22}
+              interactive
+              onChange={(value) => setReviewForm({ ...reviewForm, rating: value })}
+            />
+          </div>
+          <label className="mt-4 flex flex-col gap-1.5 text-sm">
+            {t("reviewCommentLabel")}
+            <textarea
+              required
+              rows={3}
+              value={reviewForm.comment}
+              maxLength={600}
+              onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
+              className="rounded-lg border border-line bg-surface px-4 py-2.5 outline-none focus:border-accent-deep"
+            />
+          </label>
+          {reviewError && <p className="mt-2 text-sm text-red-600">{reviewError}</p>}
+          <button
+            type="submit"
+            disabled={reviewState === "sending" || !reviewForm.rating}
+            className="mt-4 rounded-full bg-accent-deep px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          >
+            {reviewState === "sending" ? t("reviewSending") : t("reviewSubmit")}
+          </button>
+          {reviewState === "done" && <p className="mt-3 text-sm text-accent-deep">{t("reviewThanks")}</p>}
+        </form>
+      </div>
 
       {related.length > 0 && (
         <div className="mt-16 border-t border-line pt-10">

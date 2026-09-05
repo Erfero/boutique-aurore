@@ -31,6 +31,7 @@ export default function ProductCard({ product, index = 0 }: { product: IProduct;
             palette={product.palette}
             name={product.name}
             category={product.category}
+            image={product.image}
             className="h-72 w-full transition-transform duration-500 group-hover:scale-[1.03]"
           />
           <button
@@ -47,7 +48,7 @@ export default function ProductCard({ product, index = 0 }: { product: IProduct;
             </svg>
           </button>
           {product.compareAtPrice && (
-            <span className="absolute bottom-4 left-4 rounded-full bg-surface/90 px-3 py-1 text-[11px] font-semibold text-accent-deep">
+            <span className="absolute top-12 left-4 z-10 rounded-full bg-surface/90 px-3 py-1 text-[11px] font-semibold text-accent-deep">
               {t("promoBadge")}
             </span>
           )}

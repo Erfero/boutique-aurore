@@ -10,6 +10,7 @@ export type CartItem = {
   colorHex: string;
   price: number;
   quantity: number;
+  image?: string;
 };
 
 type CartContextValue = {

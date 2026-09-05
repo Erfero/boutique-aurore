@@ -1,6 +1,11 @@
+function unsplash(id: string) {
+  return `https://images.unsplash.com/photo-${id}?w=1000&q=80&fit=crop&auto=format`;
+}
+
 export const seedProducts = [
   {
     slug: "trench-lumiere",
+    image: unsplash("1744112908363-e3014e0553c0"),
     name: "Trench Lumière",
     category: "Vêtements",
     tagline: "La pièce qui traverse les saisons",
@@ -27,6 +32,7 @@ export const seedProducts = [
   },
   {
     slug: "pull-col-roule-mohair",
+    image: unsplash("1608539095410-2a415fde9d75"),
     name: "Pull Col Roulé Mohair",
     category: "Vêtements",
     tagline: "Douceur d'hiver, silhouette ajustée",
@@ -50,6 +56,7 @@ export const seedProducts = [
   },
   {
     slug: "robe-portefeuille-soie",
+    image: unsplash("1616348490852-d80c545b4f79"),
     name: "Robe Portefeuille Soie",
     category: "Vêtements",
     tagline: "Fluide, ajustable, intemporelle",
@@ -71,6 +78,7 @@ export const seedProducts = [
   },
   {
     slug: "sac-bandouliere-cuir",
+    image: unsplash("1537440437066-c585a62baf1f"),
     name: "Sac Bandoulière Cuir Grainé",
     category: "Accessoires",
     tagline: "Le compagnon du quotidien",
@@ -92,6 +100,7 @@ export const seedProducts = [
   },
   {
     slug: "ceinture-boucle-laiton",
+    image: unsplash("1684510334550-0c4fa8aaffd1"),
     name: "Ceinture Boucle Laiton",
     category: "Accessoires",
     tagline: "Le détail qui structure une tenue",
@@ -111,6 +120,7 @@ export const seedProducts = [
   },
   {
     slug: "foulard-soie-imprime",
+    image: unsplash("1674515625118-a7d9eb5c167a"),
     name: "Foulard Soie Imprimé Exclusif",
     category: "Accessoires",
     tagline: "Une touche de couleur signature",
@@ -130,6 +140,7 @@ export const seedProducts = [
   },
   {
     slug: "mocassins-cuir-souple",
+    image: unsplash("1616406432452-07bc5938759d"),
     name: "Mocassins Cuir Souple",
     category: "Chaussures",
     tagline: "Le confort qui ne sacrifie rien au style",
@@ -154,6 +165,7 @@ export const seedProducts = [
   },
   {
     slug: "sandales-talon-tresse",
+    image: unsplash("1601332170248-9f8f9bfea1cd"),
     name: "Sandales Talon Tressé",
     category: "Chaussures",
     tagline: "Légèreté et hauteur maîtrisée",
@@ -175,6 +187,7 @@ export const seedProducts = [
   },
   {
     slug: "bottines-chelsea-suede",
+    image: unsplash("1602250523342-d2212b96a297"),
     name: "Bottines Chelsea Suède",
     category: "Chaussures",
     tagline: "L'essentiel de la mi-saison",

@@ -5,7 +5,6 @@ const MONGODB_URI = process.env.MONGODB_URI as string;
 type Cache = { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null };
 
 declare global {
-  // eslint-disable-next-line no-var
   var _mongooseCache: Cache | undefined;
 }
 

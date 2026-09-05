@@ -30,6 +30,7 @@ const ProductSchema = new Schema(
     price: { type: Number, required: true },
     compareAtPrice: { type: Number },
     palette: { type: [String], required: true },
+    image: { type: String },
     variants: { type: [VariantSchema], required: true },
     reviews: { type: [ReviewSchema], default: [] },
     materials: { type: [String], default: [] },
@@ -63,6 +64,7 @@ export interface IProduct {
   price: number;
   compareAtPrice?: number;
   palette: string[];
+  image?: string;
   variants: IVariant[];
   reviews: IReview[];
   materials: string[];
